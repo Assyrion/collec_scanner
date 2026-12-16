@@ -1,12 +1,10 @@
 #include <QQmlApplicationEngine>
-
 #include <QGuiApplication>
 #include <QSurfaceFormat>
 #include <QQuickWindow>
 #include <QQmlContext>
 #include <QQuickView>
 #include <QSettings>
-#include <QZXing.h>
 #include <QThread>
 #include <QDebug>
 #include <QHash>
