@@ -2,7 +2,7 @@ cmake_minimum_required(VERSION 3.16)
 
 project(collecscanner VERSION 0.1 LANGUAGES CXX)
 
-set(CMAKE_CXX_STANDARD 14)
+set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 set(QZXING_MULTIMEDIA ON)
@@ -39,34 +39,41 @@ set(SOURCES
     main.cpp
     commanager.cpp
     databasemanager.cpp
+    ebayapimanager.cpp
     ebayobject.cpp
     filemanager.cpp
     gamedata.cpp
     imagemanager.cpp
     sortfilterproxymodel.cpp
+    subgamefilterproxymodel.cpp
+    titlefilterproxymodel.cpp
     sqltablemodel.cpp
 )
 
 set(HEADERS
     commanager.h
     databasemanager.h
+    ebayapimanager.h
     ebayobject.h
     filemanager.h
     gamedata.h
     imagemanager.h
     global.h
     sortfilterproxymodel.h
+    subgamefilterproxymodel.h
+    titlefilterproxymodel.h
     sqltablemodel.h
 )
 
-qt_add_qml_module(${PROJECT_NAME}
-    URI ${PROJECT_NAME}
-    VERSION 1.0
-    RESOURCES ${RESOURCES}
-    SOURCES ${SOURCES} ${HEADERS}
+qt_add_executable(${PROJECT_NAME}
+    ${SOURCES}
+    ${HEADERS}
+    ${RESOURCES}
 )
 
-qt_policy(SET QTP0002 NEW)
+if(QT_KNOWN_POLICY_QTP0002)
+    qt_policy(SET QTP0002 NEW)
+endif()
 
 set_property(TARGET ${PROJECT_NAME} APPEND PROPERTY
     QT_ANDROID_PACKAGE_SOURCE_DIR ${CMAKE_CURRENT_SOURCE_DIR}/android
